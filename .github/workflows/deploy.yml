@@ -45,7 +45,8 @@ jobs:
 
       - name: Trigger Komodo Redeploy
         run: |
-          curl -fsS -X POST "https://komodo.roudyhajo.fr/execute" \
+          curl -4 -sS --fail-with-body --connect-timeout 15 --max-time 30 \
+            -X POST "https://komodo.roudyhajo.fr/execute" \
             -H "Content-Type: application/json" \
             -H "X-Api-Key: ${{ secrets.KOMODO_API_KEY }}" \
             -H "X-Api-Secret: ${{ secrets.KOMODO_API_SECRET }}" \
